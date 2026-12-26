@@ -1,0 +1,47 @@
+ZIPPTO NIGHT OWL - EXPERIMENT FINDINGS
+
+1. EXPERIMENT OVERVIEW
+Total assigned customers: 42,000
+Control group: 20,902
+Free delivery group: 21,098
+Assignment date: 28 September 2026
+
+2. NIGHT ORDER FREQUENCY
+Control: 0.6501 orders per assigned user
+Free delivery: 0.7467 orders per assigned user
+Overall lift: 14.85%
+
+3. STATISTICAL SIGNIFICANCE
+Welch t-test p-value: 1.66e-10
+95% confidence interval: 0.067 to 0.1262
+Result: Statistically significant.
+
+4. NIGHT AOV
+Control: Rs. 474.54
+Free delivery: Rs. 475.54
+
+5. CONTRIBUTION MARGIN PER NIGHT ORDER
+Control: Rs. -8.31
+Free delivery: Rs. -32.91
+
+6. CONTRIBUTION MARGIN PER ASSIGNED CUSTOMER
+Control: Rs. -5.41
+Free delivery: Rs. -24.58
+Difference: Rs. -19.17
+
+7. NOVELTY EFFECT
+First two weeks average lift: 31.88%
+Last two weeks average lift: 3.72%
+Change: -28.16 percentage points
+
+8. RANDOMISATION CHECK
+City distribution was similar across both groups.
+All 42,000 customers were assigned on 28 September 2026.
+
+9. BUSINESS CONCLUSION
+Free delivery increased night order frequency by 14.85%.
+However, it reduced contribution margin per assigned customer.
+The order-frequency lift also weakened considerably over time.
+
+Recommendation: Avoid a blanket free-delivery rollout.
+Test targeted offers and monitor incremental contribution margin.
