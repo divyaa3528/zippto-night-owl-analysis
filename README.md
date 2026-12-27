@@ -39,10 +39,7 @@ This project analyzes Zippto, a 10-minute grocery delivery platform, to understa
 - However, the free-delivery group had weaker contribution margin per assigned customer.
 
 ## Business Recommendation
-Night-time demand shows potential, but current unit economics indicate that night delivery needs improvement. Zippto should focus on reducing delivery and operating costs before expanding free-delivery promotions.
-
-## Note
-Large raw and processed CSV files are excluded from this GitHub repository to keep the repository lightweight. The analysis scripts and project documentation are included.
+Night-time demand shows potential, but current unit economics indicate that night delivery needs improvement. Zippto should focus on reducing delivery and operating costs before expanding free-delivery promotions
 
 ## Author
 Divya Madhawai
