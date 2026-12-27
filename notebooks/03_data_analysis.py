@@ -275,6 +275,60 @@ print("Night repeat rate:", round(night_repeat_rate, 2), "%")
 # Question 9: Inspect refund records
 
 all_orders = pd.read_csv("Data/processed/cleaned_orders.csv")
+# Q2: Net GMV by city since launch
+
+all_orders["created_at_ist"] = pd.to_datetime(
+    all_orders["created_at_ist"],
+    utc=True
+).dt.tz_convert("Asia/Kolkata")
+
+# Original delivered orders since launch
+original_orders = all_orders[
+    (~all_orders["order_id"].str.endswith("-R")) &
+    (all_orders["status"] == "DELIVERED") &
+    (all_orders["created_at_ist"] >= launch_date)
+].copy()
+
+# Extract refund records
+refund_rows = all_orders[
+    all_orders["status"] == "REFUNDED"
+].copy()
+
+refund_rows["original_order_id"] = (
+    refund_rows["order_id"].str.replace("-R", "", regex=False)
+)
+
+# Total refunds for each original order
+refund_totals = (
+    refund_rows.groupby("original_order_id")["gmv"]
+    .sum()
+    .reset_index(name="refund_gmv")
+)
+
+# Attach refunds to original orders
+city_gmv = original_orders.merge(
+    refund_totals,
+    left_on="order_id",
+    right_on="original_order_id",
+    how="left"
+)
+
+city_gmv["refund_gmv"] = city_gmv["refund_gmv"].fillna(0)
+
+# Calculate net GMV
+city_gmv["net_gmv"] = (
+    city_gmv["gmv"] + city_gmv["refund_gmv"]
+)
+
+# Rank cities
+net_gmv_by_city = (
+    city_gmv.groupby("city")["net_gmv"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print("\n========== Q2: NET GMV BY CITY ==========")
+print(net_gmv_by_city.round(2))
 
 refund_df = all_orders[
     all_orders["status"] == "REFUNDED"
